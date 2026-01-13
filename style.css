@@ -1,0 +1,106 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body {
+  background-color: #0067b8;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: white;
+  font-family: "Segoe UI", sans-serif;
+}
+.text {
+  text-align: center;
+  font-size: 20px;
+}
+/* Container หลักสำหรับจุดหมุน */
+.loader {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  margin-bottom: 30px;
+  /* border: 1px solid red; */
+
+}
+
+/* จุดแต่ละจุด */
+.dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%; /*ทำให้เป็นวงกลม*/
+  opacity: 0;
+  /* กำหนดจุดหมุนให้ห่างจากตัวจุด เพื่อให้วิ่งเป็นวงกลม */
+  transform-origin: 20px 20px;
+  animation: move 4s infinite;
+}
+
+/* การกำหนด Delay ของแต่ละจุดเพื่อให้วิ่งไล่กันเป็นกลุ่ม */
+.dot:nth-child(1) {
+  animation-delay: 0.17s;
+}
+.dot:nth-child(2) {
+  animation-delay: 0.35s;
+}
+.dot:nth-child(3) {
+  animation-delay: 0.53s;
+}
+.dot:nth-child(4) {
+  animation-delay: 0.71s;
+}
+.dot:nth-child(5) {
+  animation-delay: 0.89s;
+}
+
+@keyframes move {
+  0% {
+    transform: rotate(225deg);
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  7% {
+    transform: rotate(345deg);
+    animation-timing-function: linear;
+  }
+  30% {
+    transform: rotate(455deg);
+    animation-timing-function: ease-in-out;
+  }
+  39% {
+    transform: rotate(690deg);
+    animation-timing-function: linear;
+  }
+  70% {
+    transform: rotate(815deg);
+    opacity: 1;
+    animation-timing-function: ease-in-out;
+  }
+  75% {
+    transform: rotate(945deg);
+    animation-timing-function: ease-out;
+  }
+  76% {
+    transform: rotate(945deg);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(945deg);
+    opacity: 0;
+  }
+}
+
+
+#fullscreenBtn {
+width: 80px;
+height: 50px;
+margin-top: 50px;
+border-radius: 5px;
+align-items: center;
+justify-content: center;
+display: flex;
+}
